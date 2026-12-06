@@ -7,3 +7,4 @@
 - Implemented file ingestion, Pydantic models, the SSH parser, and the CLI. Preserved raw lines and accounted for malformed, unsupported, and oversized input. Required an explicit year and offset for legacy timestamps.
 - Added all three detection rules with configurable thresholds and windows. Tests cover sorting and merging overlapping windows, distinct usernames, successful-login resets, and linked evidence.
 - Ran `python -m pytest -q` under Python 3.12.16. All 38 tests passed. The CLI processed the 16-line synthetic sample into 13 events, 3 skipped lines, and 3 alerts.
+- Prepared the public portfolio README with a verified sample output, setup commands for Windows and POSIX shells, an architecture diagram, and a summary of planned features.

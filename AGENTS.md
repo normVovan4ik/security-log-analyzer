@@ -26,4 +26,5 @@
 ## Git and GitHub
 
 - Use actual project changes to make logically grouped commits, with English Conventional Commit messages. Review the staged diff before committing and check for secrets, local artifacts, and unrelated changes. Preserve original commit timestamps and history.
+- For subsequent development stages, commit each verified work block separately. Leave time between work blocks and record each commit at its actual completion time.
 - GitHub account [normVovan4ik](https://github.com/normVovan4ik). Work only on `security-log-analyzer`. Create a remote repository or rewrite history only with the user's consent. Push only on a direct user command.

@@ -1,20 +1,51 @@
 # Security Log Analyzer
 
-Security Log Analyzer is a local, educational SSH log analyzer. The Day 1 CLI reads a UTF-8 Linux authentication log, normalizes its events, and reports suspicious login patterns.
+**Find SSH logins worth investigating in a Linux authentication log.**
+
+The Python 3.12 CLI reads a log file and flags repeated failures, activity across multiple accounts, and successful logins after a series of failures. Each alert explains which rule fired, the source IP, the time range, and how many log records it used. The analyzer runs locally.
+
+[Quick start](#quick-start) · [Detection rules](#detection-rules) · [Architecture](#architecture) · [Roadmap](ROADMAP.md)
+
+## Demo
+
+One source IP fails to log in as `operator` five times and then logs in successfully. A second source tries five different usernames. The [synthetic sample](samples/demo_auth.log) produces these results:
+
+~~~text
+Lines read: 16
+Events: 13 (success: 2, failure: 8, unknown: 3)
+Skipped lines: unsupported: 2, malformed: 1, oversized: 0
+Alerts: 3
+
+[MEDIUM] brute_force | 192.0.2.10
+[HIGH] suspicious_successful_login | 192.0.2.10
+[MEDIUM] possible_password_spraying | 198.51.100.23
+~~~
+
+The excerpt shows the summary and alert titles. The CLI also prints the UTC interval and reason beneath each alert.
 
 ## Quick start
 
-Create a virtual environment with Python 3.12. Run these commands from the repository root in PowerShell.
+Clone the repository and run the sample with Python 3.12.
+
+### Windows PowerShell
 
 ~~~powershell
+git clone https://github.com/normVovan4ik/security-log-analyzer.git
+cd security-log-analyzer
 py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe -m security_log_analyzer samples/demo_auth.log --year 2026 --utc-offset=+05:00
 ~~~
 
-On Linux or macOS, create the environment with `python3.12 -m venv .venv` and use `.venv/bin/python` in the last two commands. If `.venv` already exists with Python 3.12, start with dependency installation.
+### Linux and macOS
 
-The synthetic sample contains 16 lines. It produces 13 events (2 successes, 8 failures, and 3 unknown outcomes), skips 3 lines, and raises one alert for each of the three rules.
+~~~sh
+git clone https://github.com/normVovan4ik/security-log-analyzer.git
+cd security-log-analyzer
+python3.12 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python -m security_log_analyzer samples/demo_auth.log --year 2026 --utc-offset=+05:00
+~~~
 
 ## Input
 
@@ -23,7 +54,7 @@ The synthetic sample contains 16 lines. It produces 13 events (2 successes, 8 fa
 - Successful and failed authentication records carry the reported outcome. A standalone `Invalid user` observation has outcome `unknown`. An explicit `Failed … for invalid user …` record counts as a failure.
 - The analyzer accepts up to 5 MiB of input. A line may contain up to 16 KiB before its newline. The summary counts unsupported, malformed, and oversized lines separately. An empty file produces zero events and alerts. Invalid arguments, file access errors, and files over the size limit produce exit code `2`.
 
-## Detection
+## Detection rules
 
 | Rule | Default | Severity | Rationale |
 | --- | --- | --- | --- |
@@ -37,7 +68,21 @@ Events are sorted by UTC time and then by source line number. A boundary exactly
 
 ## Architecture
 
-`__main__.py` runs the CLI and calls `ingest.py` to read a bounded file. `parser.py` converts each supported line into an event. `models.py` defines the Pydantic models and rule settings. `detection.py` takes parsed events and settings, sorts the input, and applies the rules independently of the CLI.
+~~~mermaid
+flowchart LR
+    A["SSH log file"] --> B["Read within file limits"]
+    B --> C["Parse and validate events"]
+    C --> D["Apply rules in UTC order"]
+    D --> E["Print alert summary"]
+~~~
+
+| Component | Responsibility |
+| --- | --- |
+| [Ingestion](security_log_analyzer/ingest.py) | Enforce file and line limits and count skipped records. |
+| [Parser](security_log_analyzer/parser.py) | Extract authentication facts and normalize timestamps. |
+| [Models](security_log_analyzer/models.py) | Validate events, alerts, and rule settings with Pydantic. |
+| [Detection](security_log_analyzer/detection.py) | Group related events and attach evidence to alerts. |
+| [CLI](security_log_analyzer/__main__.py) | Read options and present results with reasons. |
 
 ## Tests
 
@@ -45,10 +90,12 @@ Events are sorted by UTC time and then by source line number. A boundary exactly
 .\.venv\Scripts\python.exe -m pytest -q
 ~~~
 
-Tests use synthetic records and cover parsing, file limits, CLI execution, time windows, and related events.
+On Linux or macOS, run `.venv/bin/python -m pytest -q`. Tests use synthetic records and cover parsing, file limits, CLI execution, time windows, and related events.
 
 ## Limitations
 
 The rules produce indicators for investigation. Shared IPs, automated tasks, and ordinary password mistakes can cause alerts. An attempt spread across several IPs or outside the configured time windows can be missed. The recorded authentication outcome and account name provide limited context about who used the account or how a credential was obtained. Records with the same timestamp are ordered by file position. This version analyzes one file in memory and supports selected SSH authentication messages in UTF-8 text logs.
 
-See [ROADMAP.md](ROADMAP.md) for the API, database, and dashboard stages.
+## Project status
+
+The CLI and its test suite are available now. SQLite persistence, a FastAPI endpoint layer, CSV export, and the web dashboard are planned. See the [roadmap](ROADMAP.md) for milestones.
