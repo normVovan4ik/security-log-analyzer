@@ -1,0 +1,16 @@
+# Synthetic SSH authentication log for the local demo.
+Dec  6 10:00:00 lab sshd[201]: Failed password for operator from 192.0.2.10 port 50001 ssh2
+Dec  6 10:04:00 lab sshd[205]: Failed password for operator from 192.0.2.10 port 50005 ssh2
+Dec  6 10:01:00 lab sshd[202]: Failed password for operator from 192.0.2.10 port 50002 ssh2
+Dec  6 10:02:00 lab sshd[203]: Failed password for operator from 192.0.2.10 port 50003 ssh2
+Dec  6 10:03:00 lab sshd[204]: Failed password for operator from 192.0.2.10 port 50004 ssh2
+Dec  6 10:04:30 lab sshd[205]: Accepted publickey for operator from 192.0.2.10 port 50005 ssh2
+Dec  6 10:10:00 lab sshd[301]: Invalid user admin from 198.51.100.23 port 50101
+Dec  6 10:10:01 lab sshd[301]: Failed password for invalid user admin from 198.51.100.23 port 50101 ssh2
+Dec  6 10:11:00 lab sshd[302]: Invalid user guest from 198.51.100.23 port 50102
+Dec  6 10:12:00 lab sshd[303]: Failed password for invalid user support from 198.51.100.23 port 50103 ssh2
+Dec  6 10:13:00 lab sshd[304]: Invalid user deploy from 198.51.100.23 port 50104
+Dec  6 10:14:00 lab sshd[305]: Failed password for invalid user oracle from 198.51.100.23 port 50105 ssh2
+2026-12-06T10:20:00+05:00 lab sshd-session[401]: Accepted publickey for analyst from 2001:db8::20 port 50200 ssh2
+Dec  6 10:21:00 lab sshd[402]: Failed password for analyst from 999.1.1.1 port 50201 ssh2
+Dec  6 10:22:00 lab sshd[403]: pam_unix(sshd:session): session opened for user analyst
