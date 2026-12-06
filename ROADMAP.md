@@ -2,15 +2,15 @@
 
 ## Day 1 — CLI and detection
 
-- [ ] Verify Git, prepare Python 3.12 and `.venv`, and establish the package and dependencies.
-- [ ] Define event, alert, severity, and rule settings models.
-- [ ] Parse Linux SSH authentication records and handle empty files, malformed records, unsupported lines, and input limits.
-- [ ] Provide a CLI and a synthetic `auth.log` sample.
-- [ ] Detect brute force, possible password spraying or account enumeration, and a success after repeated failures.
-- [ ] Validate thresholds, ordering, and duplicate-alert prevention with Pytest.
-- [ ] Document usage, defaults, false positives, and limitations in the README and summarize completed work in the worklog.
+- [x] Verify Git, prepare Python 3.12 and `.venv`, and establish the package and dependencies.
+- [x] Define event, alert, severity, and rule settings models.
+- [x] Parse Linux SSH authentication records and handle empty files, malformed records, unsupported lines, and input limits.
+- [x] Provide a CLI and a synthetic `auth.log` sample.
+- [x] Detect brute force, possible password spraying or account enumeration, and a success after repeated failures.
+- [x] Validate thresholds, ordering, and duplicate-alert prevention with Pytest.
+- [x] Document usage, defaults, false positives, and limitations in the README and summarize completed work in the worklog.
 
-The CLI is ready when it can analyze the sample and the automated tests pass under Python 3.12.
+Verified with Python 3.12.16. The demo produced 13 events and 3 alerts, and all 38 tests passed.
 
 ## Day 2 — Backend and storage
 
